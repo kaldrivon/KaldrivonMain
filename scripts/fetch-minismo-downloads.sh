@@ -4,7 +4,7 @@
 # checks each against its published SHA-256, and writes <out>/latest.json. A release without both files is skipped.
 set -euo pipefail
 OUT="${1:?output folder}"
-REPO="yoroyarell/KaldrivonMiniSMO"
+REPO="kaldrivon/KaldrivonMiniSMO"
 KEEP="${KEEP:-5}"
 mkdir -p "$OUT"
 tags=$(gh api "repos/$REPO/releases?per_page=30" \
