@@ -27,6 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
+      # /hu/: the Hungarian page, pre-translated so it also works with JavaScript off (listed in sitemap.xml by Jekyll)
+      - name: Hungarian page
+        run: python3 scripts/build-hungarian.py index.html hu/index.html
       # the same Jekyll build as GitHub's branch deployment (sitemap.xml is a Jekyll template)
       - uses: actions/jekyll-build-pages@v1
         with:
